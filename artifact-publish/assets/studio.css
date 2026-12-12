@@ -1,0 +1,55 @@
+:root { color-scheme: dark; font-family: Inter, 'Microsoft YaHei', sans-serif; background: #0e141c; color: #eaf0f5; --line:#2b3845; --muted:#adbecb; --accent:#84e2cb; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body, h1, h2, h3, p { margin:0; }
+main { width:min(1500px,91vw); margin:auto; padding:clamp(24px, 5vw, 68px) 0; }
+header, nav, .row, .tabs, .controls, .meta { display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; }
+header, nav, .meta, .row { justify-content:space-between; }
+h1 { font-size:clamp(25px, 3.3vw, 48px); font-weight:600; letter-spacing:-.035em; }
+h2 { font-size:clamp(18px, 2vw, 25px); flex:1; }
+h3 { font-size:16px; padding:0 18px 18px; line-height:1.6; font-weight:550; overflow-wrap:anywhere; }
+input, button, select, a { border-radius:7px; border:1px solid var(--line); padding:9px 15px; font:inherit; font-size:14px; color:inherit; background:#151e29; }
+input[type=search] { width:min(100%, 340px); padding:13px 18px; }
+a, button, select { cursor:pointer; text-decoration:none; }
+a:hover, button:hover { border-color:var(--accent); color:var(--accent); }
+button[aria-pressed=true] { background:var(--accent); border-color:var(--accent); color:#081e1b; font-weight:600; }
+nav { margin:28px 0 16px; padding-bottom:20px; border-bottom:1px solid var(--line); }
+#banner { width:100%; height:175px; object-fit:cover; border-radius:10px; margin-bottom:16px; }
+#total, #info, small, footer { font-size:14px; color:var(--muted); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(305px,100%),1fr)); margin-top:18px; gap:20px; }
+.grid button { padding:0; overflow:hidden; text-align:left; border-radius:12px; display:flex; flex-direction:column; align-items:stretch; }
+.thumb { position:relative; aspect-ratio:4/3; overflow:hidden; background:#19232e; display:grid; place-items:center; }
+.thumb p { padding:26px; color:#c9d5df; line-height:1.85; font-size:15px; }
+.thumb img { width:100%; height:100%; object-fit:contain; position:absolute; }
+.thumb img + img { right:10px; bottom:10px; width:27%; height:27%; border:1px solid #75899e; background:#19232e; border-radius:5px; }
+.meta { color:var(--muted); margin:15px 18px 6px; font:13px 'IBM Plex Mono',Consolas,monospace; }
+.meta span:first-child { color:var(--accent); overflow-wrap:anywhere; }
+dialog { width:min(95vw,1320px); max-height:94dvh; background:#101822; border:1px solid #455668; padding:clamp(14px,2vw,26px); color:inherit; border-radius:14px; }
+dialog::backdrop { background:#030a11d9; }
+.close { font-size:22px; padding:4px 12px; }
+.split { display:flex; gap:22px; margin-top:22px; }
+#media { min-width:0; flex:1.6; }
+#prompt, .prose { white-space:pre-wrap; line-height:1.85; font-size:15px; color:#c9d5df; overflow-wrap:anywhere; }
+#prompt { flex:1; max-height:68vh; overflow:auto; padding-right:16px; }
+#stage { position:relative; margin:14px 0; }
+model-viewer, #stage > img { width:100%; height:min(52vh,660px); background:#19232e; object-fit:contain; border-radius:9px; display:block; }
+.controls { margin-top:14px; gap:8px; }
+.controls a { color:var(--accent); margin-left:auto; }
+select { max-width:100%; }
+.blend { max-width:1140px; }
+.blend section, footer { margin-top:30px; padding-top:24px; border-top:1px solid var(--line); }
+.blend h2, #source { margin-bottom:18px; }
+#engine, output { color:var(--accent); }
+.gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); gap:12px; }
+.gallery button { padding:0; overflow:hidden; }
+#refs { margin-top:16px; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); }
+.gallery img, video, dialog > img { width:100%; display:block; max-height:72vh; object-fit:contain; }
+#renders button:first-child { grid-column:1 / -1; }
+.blend input { vertical-align:middle; accent-color:var(--accent); }
+@media(max-width:800px) {
+  .split { display:block; }
+  #prompt { margin-top:16px; max-height:none; }
+  model-viewer, #stage > img { height:42vh; }
+  .tabs, .controls { gap:5px; }
+  .controls > *, .tabs button { padding:8px 10px; }
+}

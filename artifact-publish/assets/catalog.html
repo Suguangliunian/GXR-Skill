@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAD</title><link rel="icon" href="data:,"><link rel="stylesheet" href="studio.css">
+  <script type="module" src="vendor/model-viewer.min.js"></script>
+  <script defer src="content.js"></script><script defer src="viewer.js"></script><script defer src="catalog.js"></script>
+</head>
+<body>
+  <main>
+    <header><h1></h1><input id="search" type="search" aria-label="搜索题目" placeholder="搜索编号、标题或题目内容"></header>
+    <nav><div class="tabs" id="categories"></div><button id="priority" hidden>参考图优先</button></nav>
+    <img id="banner" alt="" hidden>
+    <p id="total" aria-live="polite"></p><section class="grid" id="cards"></section>
+  </main>
+  <dialog id="detail">
+    <header><h2></h2><button class="close" aria-label="关闭">×</button></header>
+    <div class="split">
+      <section id="media">
+        <div class="tabs" id="views"></div><div id="stage"></div>
+        <div class="row"><select id="parts" aria-label="选择文件"></select><span id="info"></span></div>
+      </section>
+      <article id="prompt"></article>
+    </div>
+  </dialog>
+</body></html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Artifact Publish · 工程产物预览"
+  short_description: "将 CAD 题库、Blender 场景和游戏构建转为交互站点或本地媒体"
+  default_prompt: "用 $artifact-publish 从这个目录选一个样本，生成本地预览并验证交互效果。"

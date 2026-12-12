@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blender</title><link rel="icon" href="data:,"><link rel="stylesheet" href="studio.css">
+  <script type="module" src="vendor/model-viewer.min.js"></script>
+  <script defer src="content.js"></script><script defer src="viewer.js"></script><script defer src="blend.js"></script>
+</head><body>
+  <main class="blend">
+    <header><h1></h1><span id="engine"></span></header>
+    <section id="brief"><h2>创作需求</h2><div class="prose"></div><div class="gallery" id="refs"></div></section>
+    <section><h2>最终渲染</h2><div class="gallery" id="renders"></div></section>
+    <section><h2>视频</h2><div id="videos"></div></section>
+    <section><div class="row"><h2>交互预览</h2><label>曝光补偿 <input type="range" min="-12" max="2" step="0.1" value="0"> <output>0 EV</output></label></div><div id="stage"></div></section>
+    <section><h2>交付文件</h2><div id="source" class="prose"></div><div class="tabs" id="downloads"></div></section>
+    <footer>请以最终渲染为准。WebGL 实时预览中的光照、程序化纹理、体积、毛发和模拟效果可能与原场景有差异。</footer>
+  </main>
+  <dialog><button class="close" aria-label="关闭">×</button><img alt="查看大图"></dialog>
+</body></html>
