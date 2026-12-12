@@ -1,0 +1,405 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vehiclecad-bench.local/schemas/v5-task-contract.schema.json",
+  "title": "VehicleCAD-Bench V5 private task contract",
+  "description": "Authoring contract for structural/static validation. Passing this schema does not prove geometry, CAE validity, witness heterogeneity or negative capture.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "task_id",
+    "family",
+    "tier",
+    "track",
+    "authoring_status",
+    "lineage_id",
+    "difficulty",
+    "target",
+    "eco_parameters",
+    "hidden_states",
+    "gauges"
+  ],
+  "properties": {
+    "spec_version": {
+      "const": "5.1.0"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,127}$"
+    },
+    "family": {
+      "type": "string",
+      "enum": [
+        "V5_T1",
+        "V5_T2",
+        "V5_T3",
+        "V5_T4"
+      ]
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "track": {
+      "type": "string",
+      "enum": [
+        "main",
+        "advanced_hpdc"
+      ]
+    },
+    "authoring_status": {
+      "type": "string",
+      "enum": [
+        "scaffold",
+        "ready"
+      ]
+    },
+    "lineage_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "difficulty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "D_struct",
+        "D_tight",
+        "D_deriv",
+        "rationale"
+      ],
+      "properties": {
+        "D_struct": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "D_tight": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "D_deriv": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "return_kind",
+        "part_ids",
+        "watertight",
+        "single_connected"
+      ],
+      "properties": {
+        "return_kind": {
+          "type": "string",
+          "enum": [
+            "solid",
+            "multipart"
+          ]
+        },
+        "part_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          }
+        },
+        "watertight": {
+          "const": true
+        },
+        "single_connected": {
+          "const": true
+        }
+      }
+    },
+    "eco_parameters": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "#/$defs/ecoParameter"
+      }
+    },
+    "hidden_states": {
+      "type": "object",
+      "required": [
+        "nominal",
+        "single_change",
+        "joint_duty"
+      ],
+      "properties": {
+        "nominal": {
+          "$ref": "#/$defs/hiddenState"
+        },
+        "single_change": {
+          "$ref": "#/$defs/hiddenState"
+        },
+        "joint_duty": {
+          "$ref": "#/$defs/hiddenState"
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/hiddenState"
+      }
+    },
+    "gauges": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/gauge"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "V5_T4"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "description": "T4 remains segregated by track; H5 gauges are selected by the author for its physical load cases."
+      },
+      "else": {
+        "properties": {
+          "track": {
+            "const": "main"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "V5_T3"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target": {
+            "properties": {
+              "return_kind": {
+                "const": "multipart"
+              },
+              "part_ids": {
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "target": {
+            "properties": {
+              "return_kind": {
+                "const": "solid"
+              },
+              "part_ids": {
+                "minItems": 1,
+                "maxItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "finiteNumber": {
+      "type": "number"
+    },
+    "ecoParameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "unit",
+        "nominal",
+        "min",
+        "max",
+        "public_semantics"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        "unit": {
+          "$ref": "#/$defs/unit"
+        },
+        "nominal": {
+          "$ref": "#/$defs/finiteNumber"
+        },
+        "min": {
+          "$ref": "#/$defs/finiteNumber"
+        },
+        "max": {
+          "$ref": "#/$defs/finiteNumber"
+        },
+        "public_semantics": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "stateValues": {
+      "type": "object",
+      "minProperties": 2,
+      "additionalProperties": {
+        "$ref": "#/$defs/finiteNumber"
+      }
+    },
+    "hiddenState": {
+      "type": "object",
+      "required": [
+        "eco"
+      ],
+      "properties": {
+        "eco": {
+          "$ref": "#/$defs/stateValues"
+        }
+      },
+      "additionalProperties": true
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "mm",
+        "mm2",
+        "mm3",
+        "deg",
+        "kg",
+        "N",
+        "MPa",
+        "count",
+        "boolean"
+      ]
+    },
+    "physicalScale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_value",
+        "comparison_tolerance"
+      ],
+      "properties": {
+        "reference_value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "comparison_tolerance": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "description": "Both values use the gauge's unit. They provide a numeric physical scale only; they do not turn dissimilar dimensions into one scalar score."
+    },
+    "gauge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "semantic_id",
+        "metric",
+        "unit",
+        "admissible_interval",
+        "physical_scale",
+        "harness_layer",
+        "public_requirement_ref",
+        "applies_to",
+        "measurement_note"
+      ],
+      "properties": {
+        "semantic_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]{2,127}$"
+        },
+        "metric": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{2,127}$"
+        },
+        "unit": {
+          "$ref": "#/$defs/unit"
+        },
+        "admissible_interval": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Inclusive [minimum, maximum], in this gauge's unit; validator also rejects NaN and infinities."
+        },
+        "physical_scale": {
+          "$ref": "#/$defs/physicalScale"
+        },
+        "harness_layer": {
+          "type": "string",
+          "enum": [
+            "H0",
+            "H1",
+            "H2",
+            "H3",
+            "H4",
+            "H5"
+          ]
+        },
+        "public_requirement_ref": {
+          "type": "string",
+          "pattern": "^[^#\\\\/][^#]*#[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "description": "Relative path under public/ plus a literal public requirement anchor, e.g. task.md#REQ-01."
+        },
+        "applies_to": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "nominal",
+              "single_change",
+              "joint_duty"
+            ]
+          }
+        },
+        "measurement_note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

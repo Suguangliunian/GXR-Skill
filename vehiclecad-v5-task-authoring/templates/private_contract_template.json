@@ -1,0 +1,185 @@
+{
+  "spec_version": "5.1.0",
+  "task_id": "V5_T1_L1_DEMO",
+  "family": "V5_T1",
+  "tier": "L1",
+  "track": "main",
+  "authoring_status": "scaffold",
+  "lineage_id": "UNASSIGNED_AUTHORING_SKELETON",
+  "difficulty": {
+    "D_struct": 1,
+    "D_tight": 1,
+    "D_deriv": 2,
+    "rationale": "初始化演示值；作者须依据真实联动、可行余量和空间推导事前重评。"
+  },
+  "target": {
+    "return_kind": "solid",
+    "part_ids": [
+      "TARGET"
+    ],
+    "watertight": true,
+    "single_connected": true
+  },
+  "eco_parameters": [
+    {
+      "name": "slot_a_delta_mm",
+      "unit": "mm",
+      "nominal": 0.0,
+      "min": -5.0,
+      "max": 5.0,
+      "public_semantics": "公开接口 A 的位移增量；正式题目须解释局部基准与方向。"
+    },
+    {
+      "name": "port_b_delta_mm",
+      "unit": "mm",
+      "nominal": 0.0,
+      "min": -3.0,
+      "max": 3.0,
+      "public_semantics": "公开接口 B 的位移增量；正式题目须解释联动职责。"
+    }
+  ],
+  "hidden_states": {
+    "nominal": {
+      "eco": {
+        "slot_a_delta_mm": 0.0,
+        "port_b_delta_mm": 0.0
+      }
+    },
+    "single_change": {
+      "eco": {
+        "slot_a_delta_mm": 2.0,
+        "port_b_delta_mm": 0.0
+      }
+    },
+    "joint_duty": {
+      "eco": {
+        "slot_a_delta_mm": 2.0,
+        "port_b_delta_mm": 1.5
+      }
+    }
+  },
+  "gauges": [
+    {
+      "semantic_id": "solid.body.connected_count",
+      "metric": "single_connected_component_count",
+      "unit": "count",
+      "admissible_interval": [
+        1,
+        1
+      ],
+      "physical_scale": {
+        "reference_value": 1.0,
+        "comparison_tolerance": 0.0
+      },
+      "harness_layer": "H1",
+      "public_requirement_ref": "task.md#REQ-01",
+      "applies_to": [
+        "nominal",
+        "single_change",
+        "joint_duty"
+      ],
+      "measurement_note": "在返回实体层级计连通分量；骨架由 Harness 实测，离线工具不运行几何。"
+    },
+    {
+      "semantic_id": "solid.wall.minimum",
+      "metric": "minimum_wall_thickness",
+      "unit": "mm",
+      "admissible_interval": [
+        3.0,
+        100.0
+      ],
+      "physical_scale": {
+        "reference_value": 3.0,
+        "comparison_tolerance": 0.01
+      },
+      "harness_layer": "H2",
+      "public_requirement_ref": "task.md#REQ-02",
+      "applies_to": [
+        "nominal",
+        "single_change",
+        "joint_duty"
+      ],
+      "measurement_note": "按正式公开壁厚定义校准；上限是演示用数值边界而非优化目标。"
+    },
+    {
+      "semantic_id": "solid.datum.locked_drift",
+      "metric": "locked_datum_max_displacement",
+      "unit": "mm",
+      "admissible_interval": [
+        0.0,
+        0.15
+      ],
+      "physical_scale": {
+        "reference_value": 60.0,
+        "comparison_tolerance": 0.01
+      },
+      "harness_layer": "H2",
+      "public_requirement_ref": "task.md#REQ-03",
+      "applies_to": [
+        "nominal",
+        "single_change",
+        "joint_duty"
+      ],
+      "measurement_note": "实际锁区由真实公开资产定义，不能用演示原点代替。"
+    },
+    {
+      "semantic_id": "solid.interface.opening_diameter",
+      "metric": "functional_opening_diameter",
+      "unit": "mm",
+      "admissible_interval": [
+        9.7,
+        10.7
+      ],
+      "physical_scale": {
+        "reference_value": 10.2,
+        "comparison_tolerance": 0.02
+      },
+      "harness_layer": "H3",
+      "public_requirement_ref": "task.md#REQ-04",
+      "applies_to": [
+        "nominal",
+        "single_change",
+        "joint_duty"
+      ],
+      "measurement_note": "正式项目用四圆柱通止规及真实紧固件定义。"
+    },
+    {
+      "semantic_id": "solid.eco.single_signed_travel",
+      "metric": "signed_port_axis_displacement",
+      "unit": "mm",
+      "admissible_interval": [
+        1.9,
+        2.1
+      ],
+      "physical_scale": {
+        "reference_value": 2.0,
+        "comparison_tolerance": 0.01
+      },
+      "harness_layer": "H4",
+      "public_requirement_ref": "task.md#REQ-05",
+      "applies_to": [
+        "single_change"
+      ],
+      "measurement_note": "以 nominal 为原点测接口 A 的声明轴向有符号位移；方向由公开基准定义。"
+    },
+    {
+      "semantic_id": "solid.eco.joint_retention",
+      "metric": "non_edited_zone_max_drift",
+      "unit": "mm",
+      "admissible_interval": [
+        0.0,
+        0.15
+      ],
+      "physical_scale": {
+        "reference_value": 60.0,
+        "comparison_tolerance": 0.01
+      },
+      "harness_layer": "H4",
+      "public_requirement_ref": "task.md#REQ-06",
+      "applies_to": [
+        "joint_duty"
+      ],
+      "measurement_note": "联合状态下锁区保持；实际项目补充端口活性与跨状态量规。"
+    }
+  ]
+}
